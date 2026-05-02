@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting | Nitish Gupta</title>
+    <script>
+      (function () {
+        var routes = {
+          about: true,
+          skills: true,
+          projects: true,
+          journey: true,
+          contact: true,
+        };
+        var parts = window.location.pathname.replace(/\/+$/, '').split('/');
+        var slug = (parts.pop() || '').replace(/\.html$/i, '');
+        var hash = routes[slug] ? '#' + slug : '#home';
+        var base = parts.join('/') || '/';
+
+        if (!base.endsWith('/')) base += '/';
+        window.location.replace(window.location.origin + base + hash + window.location.search);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to the portfolio.</p>
+  </body>
+</html>
