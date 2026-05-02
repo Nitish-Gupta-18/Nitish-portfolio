@@ -10,13 +10,13 @@ export default function Skills() {
         problem-solving.
       </SectionHeader>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid auto-rows-fr gap-5 md:grid-cols-2">
         {skills.map((skill, index) => (
           <motion.article
             key={skill.title}
             whileHover={{ y: -8 }}
             transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-            className="glass-panel group relative overflow-hidden p-6"
+            className="glass-panel group relative h-full overflow-hidden p-6"
             data-reveal
           >
             <span

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import MagneticButton from './MagneticButton.jsx';
 
 export default function Navbar({ currentPath, navItems, theme, onNavigate, onThemeToggle }) {
   const [open, setOpen] = useState(false);
@@ -88,13 +87,6 @@ export default function Navbar({ currentPath, navItems, theme, onNavigate, onThe
           >
             {theme === 'dark' ? 'Light' : 'Dark'}
           </button>
-          <MagneticButton
-            href="#contact"
-            onClick={(event) => openPage(event, '/contact')}
-            className="hidden rounded-full bg-accent-gradient px-4 py-2 text-sm font-black text-night shadow-glow sm:inline-flex"
-          >
-            Hire Me
-          </MagneticButton>
           <button
             type="button"
             onClick={() => setOpen((current) => !current)}

@@ -1,4 +1,5 @@
 import { profile } from '../data/portfolio.js';
+import SocialIcon from './SocialIcon.jsx';
 
 export default function Footer() {
   return (
@@ -22,7 +23,7 @@ export default function Footer() {
             rel="noreferrer"
             aria-label="LinkedIn"
           >
-            in
+            <SocialIcon name="linkedin" />
           </a>
           <a
             className="social-link"
@@ -31,10 +32,10 @@ export default function Footer() {
             rel="noreferrer"
             aria-label="GitHub"
           >
-            gh
+            <SocialIcon name="github" />
           </a>
           <a className="social-link" href={`mailto:${profile.email}`} aria-label="Email">
-            @
+            <SocialIcon name="mail" />
           </a>
         </div>
       </div>

@@ -7,27 +7,31 @@ export default function CustomCursor() {
   useEffect(() => {
     if (window.matchMedia('(pointer: coarse)').matches) return undefined;
 
+    const dotElement = dot.current;
+    const ringElement = ring.current;
+    const moveEventName = 'onpointerrawupdate' in window ? 'pointerrawupdate' : 'pointermove';
+
     const move = (event) => {
       const transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
-      if (dot.current) dot.current.style.transform = transform;
-      if (ring.current) ring.current.style.transform = transform;
+      if (dotElement) dotElement.style.transform = transform;
+      if (ringElement) ringElement.style.transform = transform;
     };
 
     const isTarget = (target) =>
       target instanceof Element && target.closest('a, button, input, textarea, [data-cursor]');
     const enter = (event) => {
-      if (isTarget(event.target)) ring.current?.classList.add('cursor-ring--active');
+      if (isTarget(event.target)) ringElement?.classList.add('cursor-ring--active');
     };
     const leave = (event) => {
-      if (isTarget(event.target)) ring.current?.classList.remove('cursor-ring--active');
+      if (isTarget(event.target)) ringElement?.classList.remove('cursor-ring--active');
     };
 
-    window.addEventListener('mousemove', move, { passive: true });
+    window.addEventListener(moveEventName, move, { passive: true });
     window.addEventListener('mouseover', enter, { passive: true });
     window.addEventListener('mouseout', leave, { passive: true });
 
     return () => {
-      window.removeEventListener('mousemove', move);
+      window.removeEventListener(moveEventName, move);
       window.removeEventListener('mouseover', enter);
       window.removeEventListener('mouseout', leave);
     };

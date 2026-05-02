@@ -4,6 +4,7 @@ import SectionHeader from '../components/SectionHeader.jsx';
 import { profile } from '../data/portfolio.js';
 
 const initialForm = { name: '', email: '', message: '' };
+const contactEmail = 'guptanitish2102@gmail.com';
 
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
@@ -30,12 +31,13 @@ export default function Contact() {
       return;
     }
 
-    const subject = encodeURIComponent(`Portfolio inquiry from ${form.name.trim()}`);
-    const body = encodeURIComponent(
-      `${form.message.trim()}\n\nFrom: ${form.name.trim()} <${form.email.trim()}>`,
-    );
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setStatus('Opening your email app...');
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+    const subject = encodeURIComponent(`Portfolio Contact: ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+    setStatus('Opening your mail client...');
     setTimeout(() => {
       setForm(initialForm);
     }, 900);
@@ -53,7 +55,7 @@ export default function Contact() {
       <div className="grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
         <div className="grid gap-4">
           {[
-            ['Email', profile.email, `mailto:${profile.email}`],
+            ['Email', contactEmail, `mailto:${contactEmail}`],
             ['LinkedIn', 'View Profile', profile.linkedin],
             ['GitHub', 'View Projects', profile.github],
             ['Location', profile.location, null],

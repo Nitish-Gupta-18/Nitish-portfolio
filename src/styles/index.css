@@ -69,7 +69,7 @@ body::before {
   }
 
   .social-link {
-    @apply grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5 font-black text-cyan transition hover:-translate-y-1 hover:bg-white/10;
+    @apply grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-cyan transition hover:-translate-y-1 hover:bg-white/10;
   }
 
   .field-label {
@@ -99,6 +99,9 @@ body::before {
   pointer-events: none;
   border-radius: 999px;
   transform: translate3d(-50%, -50%, 0);
+  backface-visibility: hidden;
+  contain: layout paint style;
+  will-change: transform;
 }
 
 .custom-cursor-dot {
@@ -253,6 +256,40 @@ body::before {
   animation: name-glitch 5.4s steps(2, end) infinite reverse;
 }
 
+.hero-home {
+  background: transparent;
+}
+
+.hero-background-3d {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #020817;
+  pointer-events: none;
+}
+
+.hero-background-3d canvas {
+  display: block;
+}
+
+.hero-background-fallback {
+  background:
+    radial-gradient(circle at 78% 24%, rgba(34, 211, 238, 0.18), transparent 30rem),
+    radial-gradient(circle at 18% 78%, rgba(168, 85, 247, 0.14), transparent 30rem),
+    linear-gradient(135deg, #020817, #050510);
+}
+
+.hero-background-3d::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: '';
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23noise)' opacity='.9'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: screen;
+}
+
 .hero-page-mark {
   position: absolute;
   left: clamp(1rem, 3vw, 2rem);
@@ -288,9 +325,6 @@ body::before {
   place-items: center;
   border-radius: 0.7rem;
   color: #e0f2fe;
-  font-size: 0.82rem;
-  font-weight: 900;
-  text-transform: uppercase;
   transition:
     background-color 180ms ease,
     color 180ms ease,
@@ -303,77 +337,13 @@ body::before {
   transform: translateY(-2px);
 }
 
-.hero-data-wave {
-  position: absolute;
-  left: -12%;
-  bottom: -18%;
-  z-index: 0;
-  width: 76%;
-  height: 58%;
-  background-image:
-    radial-gradient(circle, rgba(56, 189, 248, 0.95) 0 1.2px, transparent 1.7px),
-    linear-gradient(115deg, rgba(14, 165, 233, 0.22), transparent 58%);
-  background-size:
-    16px 16px,
-    100% 100%;
-  filter: drop-shadow(0 0 16px rgba(14, 165, 233, 0.38));
-  mask-image: linear-gradient(90deg, black, rgba(0, 0, 0, 0.88) 54%, transparent);
-  opacity: 0.72;
-  transform: perspective(720px) rotateX(62deg) rotateZ(-8deg) translate3d(0, 0, 0);
-}
-
-.hero-data-wave::before,
-.hero-data-wave::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-  border-radius: 50%;
-  background:
-    linear-gradient(105deg, transparent 18%, rgba(56, 189, 248, 0.74), transparent 42%),
-    linear-gradient(80deg, transparent 52%, rgba(125, 211, 252, 0.42), transparent 72%);
-  filter: blur(8px);
-  opacity: 0.78;
-}
-
-.hero-data-wave::after {
-  transform: translateY(-22%) scaleX(1.08);
-  opacity: 0.42;
-}
-
-.hero-purple-field {
-  position: absolute;
-  right: -13%;
-  top: 8%;
-  z-index: 0;
-  width: 46%;
-  height: 72%;
-  background-image:
-    radial-gradient(circle, rgba(240, 171, 252, 0.88) 0 1.4px, transparent 2px),
-    radial-gradient(circle at 45% 48%, rgba(168, 85, 247, 0.34), transparent 38%),
-    radial-gradient(circle at 72% 40%, rgba(56, 189, 248, 0.16), transparent 30%);
-  background-size:
-    18px 18px,
-    100% 100%,
-    100% 100%;
-  filter: blur(0.2px) drop-shadow(0 0 26px rgba(168, 85, 247, 0.4));
-  mask-image: radial-gradient(ellipse at 58% 50%, black 0 48%, transparent 76%);
-  opacity: 0.58;
-}
-
 .profile-orbit {
   position: relative;
   aspect-ratio: 1;
   overflow: visible;
-  border: 1px solid rgba(103, 232, 249, 0.2);
   border-radius: 999px;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.24), transparent 32%),
-    radial-gradient(circle at 28% 20%, rgba(45, 212, 191, 0.26), transparent 24%),
-    radial-gradient(circle at 76% 80%, rgba(168, 85, 247, 0.28), transparent 28%),
-    rgba(2, 6, 23, 0.48);
-  box-shadow:
-    inset 0 0 80px rgba(34, 211, 238, 0.1),
-    0 34px 110px rgba(2, 6, 23, 0.5);
+  background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.1), transparent 58%);
+  box-shadow: 0 34px 110px rgba(2, 6, 23, 0.52);
   isolation: isolate;
 }
 
@@ -381,107 +351,69 @@ body::before {
   transform-style: preserve-3d;
 }
 
-.profile-orbit::before {
+.profile-orbit-3d::before {
   position: absolute;
-  inset: 8%;
-  content: '';
-  border: 1px solid rgba(103, 232, 249, 0.2);
-  border-radius: inherit;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(circle, black 46%, transparent 72%);
-}
-
-.profile-orbit::after {
-  position: absolute;
-  inset: -18%;
+  inset: 12%;
+  z-index: 1;
   content: '';
   border-radius: inherit;
-  background: conic-gradient(
-    from 90deg,
-    transparent,
-    rgba(34, 211, 238, 0.28),
-    transparent 28%,
-    rgba(168, 85, 247, 0.26),
-    transparent 64%,
-    rgba(45, 212, 191, 0.22),
-    transparent
-  );
-  filter: blur(18px);
-  opacity: 0.78;
-  animation: orbit-spin 20s linear infinite;
+  background:
+    radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 58%),
+    radial-gradient(circle at 70% 34%, rgba(168, 85, 247, 0.16), transparent 48%);
+  filter: blur(24px);
+  opacity: 0.7;
+  animation: profile-orb-pulse 5.4s ease-in-out infinite;
 }
 
-.profile-ring {
+.profile-orbit-3d::after {
   position: absolute;
+  inset: -10%;
+  z-index: 0;
+  content: '';
   border-radius: inherit;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.24), transparent 62%);
+  filter: blur(22px);
+  opacity: 0.72;
+}
+
+.profile-orb-canvas {
+  position: absolute;
+  inset: -10%;
+  z-index: 2;
   pointer-events: none;
 }
 
-.profile-ring-one {
-  inset: 3%;
-  border: 2px solid rgba(34, 211, 238, 0.35);
-  border-left-color: transparent;
-  border-bottom-color: rgba(168, 85, 247, 0.42);
-  animation: orbit-spin 14s linear infinite;
-}
-
-.profile-ring-two {
-  inset: 12%;
-  border: 1px dashed rgba(125, 211, 252, 0.38);
-  rotate: -18deg;
-  animation: orbit-spin 22s linear infinite reverse;
-}
-
-.profile-ring-three {
-  inset: 22%;
-  border: 1px solid rgba(45, 212, 191, 0.34);
-  border-right-color: transparent;
-  rotate: 26deg;
-  animation: orbit-spin 18s linear infinite;
-}
-
-.orbit-node {
-  position: absolute;
-  z-index: 4;
-  height: 0.85rem;
-  width: 0.85rem;
-  border: 2px solid rgba(2, 6, 23, 0.8);
-  border-radius: 999px;
-  background: #67e8f9;
-  box-shadow: 0 0 24px rgba(34, 211, 238, 0.95);
-}
-
-.orbit-node-one {
-  left: 20%;
-  top: 17%;
-}
-
-.orbit-node-two {
-  right: 11%;
-  top: 48%;
-}
-
-.orbit-node-three {
-  bottom: 18%;
-  left: 30%;
-  background: #c084fc;
-  box-shadow: 0 0 24px rgba(168, 85, 247, 0.92);
+.profile-orb-canvas canvas {
+  display: block;
 }
 
 .profile-photo-shell {
   position: absolute;
   inset: 18%;
-  z-index: 3;
+  z-index: 4;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 2px solid transparent;
   border-radius: 999px;
-  background: rgba(2, 6, 23, 0.68);
+  background:
+    linear-gradient(#030712, #030712) padding-box,
+    conic-gradient(from 160deg, #38bdf8, #2dd4bf, #facc15, #a78bfa, #38bdf8) border-box;
   box-shadow:
-    0 0 0 0.8rem rgba(255, 255, 255, 0.045),
+    0 0 0 0.72rem rgba(255, 255, 255, 0.045),
+    0 0 0 1.05rem rgba(34, 211, 238, 0.055),
     0 28px 80px rgba(2, 6, 23, 0.48);
+  animation: profile-photo-pulse 5.4s ease-in-out infinite;
+  transition:
+    box-shadow 240ms ease,
+    transform 240ms ease;
+}
+
+.profile-orbit-3d:hover .profile-photo-shell {
+  box-shadow:
+    0 0 0 0.78rem rgba(255, 255, 255, 0.055),
+    0 0 0 1.18rem rgba(34, 211, 238, 0.09),
+    0 0 54px rgba(34, 211, 238, 0.22),
+    0 28px 90px rgba(2, 6, 23, 0.52);
+  transform: scale(1.01);
 }
 
 .profile-photo {
@@ -511,19 +443,15 @@ body::before {
   animation: profile-scan 4.4s ease-in-out infinite;
 }
 
-.profile-dock,
-.profile-console {
+.profile-dock {
   position: absolute;
-  z-index: 5;
+  z-index: 6;
   border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
   background: rgba(2, 6, 23, 0.72);
+  padding: 0.62rem 0.85rem;
   box-shadow: 0 18px 54px rgba(2, 6, 23, 0.45);
   backdrop-filter: blur(16px);
-}
-
-.profile-dock {
-  border-radius: 999px;
-  padding: 0.62rem 0.85rem;
   font-size: 0.72rem;
   font-weight: 900;
   letter-spacing: 0.16em;
@@ -547,48 +475,6 @@ body::before {
   bottom: 13%;
   left: 2%;
   color: #2dd4bf;
-}
-
-.profile-console {
-  right: 11%;
-  bottom: 9%;
-  display: grid;
-  gap: 0.34rem;
-  border-radius: 0.65rem;
-  padding: 0.7rem 0.78rem;
-  color: rgba(203, 213, 225, 0.9);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.ambient-haze {
-  position: absolute;
-  inset: -20%;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 13% 72%, rgba(14, 165, 233, 0.25), transparent 28%),
-    radial-gradient(ellipse at 66% 38%, rgba(56, 189, 248, 0.22), transparent 28%),
-    radial-gradient(ellipse at 87% 40%, rgba(168, 85, 247, 0.26), transparent 28%),
-    linear-gradient(110deg, rgba(45, 212, 191, 0.08), transparent 42%, rgba(14, 165, 233, 0.1));
-  filter: blur(46px);
-  transform: translate3d(0, 0, 0);
-}
-
-.hero-grid-scan {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.2;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 76px 76px;
-  mask-image: linear-gradient(to bottom, transparent, black 16%, black 64%, transparent);
 }
 
 .hero-visual::before {
@@ -730,9 +616,35 @@ body::before {
   }
 }
 
-@keyframes orbit-spin {
-  to {
-    rotate: 360deg;
+@keyframes profile-orb-pulse {
+  0% {
+    opacity: 0.56;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.84;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0.56;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes profile-photo-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0.72rem rgba(255, 255, 255, 0.045),
+      0 0 0 1.05rem rgba(34, 211, 238, 0.055),
+      0 28px 80px rgba(2, 6, 23, 0.48);
+  }
+  50% {
+    box-shadow:
+      0 0 0 0.76rem rgba(255, 255, 255, 0.052),
+      0 0 0 1.12rem rgba(168, 85, 247, 0.075),
+      0 0 40px rgba(34, 211, 238, 0.16),
+      0 28px 80px rgba(2, 6, 23, 0.48);
   }
 }
 
@@ -768,31 +680,9 @@ body::before {
     display: none;
   }
 
-  .hero-data-wave {
-    left: -32%;
-    bottom: 8%;
-    width: 132%;
-    height: 34%;
-    opacity: 0.42;
-  }
-
-  .hero-purple-field {
-    right: -42%;
-    top: 18%;
-    width: 86%;
-    opacity: 0.34;
-  }
-
   .profile-dock {
     padding: 0.52rem 0.68rem;
     font-size: 0.64rem;
-  }
-
-  .profile-console {
-    right: 8%;
-    bottom: 7%;
-    padding: 0.58rem 0.62rem;
-    font-size: 0.6rem;
   }
 }
 

@@ -42,7 +42,7 @@ export default function About() {
               'The NorthCap University',
               'IIT Madras (Online)',
               'Open to Internships',
-              'Gurugram, India',
+              'Delhi, India',
             ].map((item) => (
               <div
                 key={item}

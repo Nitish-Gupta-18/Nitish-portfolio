@@ -2,7 +2,7 @@ export const profile = {
   name: 'Nitish Gupta',
   subtitle: 'B.Tech CSE (AI/ML) · IIT Madras DS · Aspiring Software Engineer',
   email: 'guptanitish2102@gmail.com',
-  location: 'Gurugram, India',
+  location: 'Delhi, India',
   linkedin: 'https://www.linkedin.com/in/nitish-gupta-746192322/',
   github: 'https://github.com/Nitish-Gupta-18',
   instagram: 'https://www.instagram.com',
@@ -37,12 +37,6 @@ export const skills = [
     items: ['Python', 'Java', 'C', 'C++'],
     level: 88,
     note: 'Comfortable with implementation-heavy coursework and problem solving.',
-  },
-  {
-    title: 'Frontend',
-    items: ['React', 'JavaScript', 'Tailwind', 'Vite'],
-    level: 84,
-    note: 'Focused on polished interfaces, motion, responsiveness, and clean structure.',
   },
   {
     title: 'Data & Storage',

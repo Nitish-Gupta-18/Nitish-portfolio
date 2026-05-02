@@ -1,17 +1,41 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { useEffect, useRef } from 'react';
-import HeroScene from '../components/HeroScene.jsx';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import MagneticButton from '../components/MagneticButton.jsx';
+import SocialIcon from '../components/SocialIcon.jsx';
 import { profile, typewriterWords } from '../data/portfolio.js';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js';
 import { useTypewriter } from '../hooks/useTypewriter.js';
 import profileImage from '../assets/profile.jpg';
+
+const AnimatedBackground = lazy(() => import('../components/AnimatedBackground.jsx'));
+const ProfileOrb = lazy(() => import('../components/ProfileOrb.jsx'));
 
 const actionCards = [
   { title: 'Build', detail: 'Frontend projects', icon: '</>', href: '#projects' },
   { title: 'Learn', detail: 'AI/ML + DS', icon: '[]', href: '#skills' },
   { title: 'Solve', detail: 'DSA practice', icon: '*', href: '#journey' },
 ];
+
+function ProfileOrbFallback() {
+  return (
+    <div className="profile-orbit profile-orbit-3d">
+      <div className="profile-dock profile-dock-top">Python</div>
+      <div className="profile-dock profile-dock-right">AI/ML</div>
+      <div className="profile-dock profile-dock-left">DSA</div>
+      <div className="profile-photo-shell">
+        <img
+          src={profileImage}
+          alt="Nitish Gupta"
+          className="profile-photo"
+          fetchPriority="high"
+          decoding="async"
+        />
+        <div className="profile-photo-shade" aria-hidden="true" />
+        <div className="profile-scan" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
 
 export default function Hero() {
   const typedWord = useTypewriter(typewriterWords, 55, 900);
@@ -41,30 +65,28 @@ export default function Hero() {
     <section
       id="hero"
       ref={root}
-      className="relative isolate min-h-[100svh] overflow-hidden px-4 pb-12 pt-24 sm:px-6 sm:pb-16 lg:pt-28"
-      style={{
-        background:
-          'radial-gradient(circle at 70% 40%, rgba(56,189,248,.2), transparent 24rem), radial-gradient(circle at 90% 34%, rgba(168,85,247,.24), transparent 24rem), radial-gradient(circle at 13% 76%, rgba(14,165,233,.25), transparent 28rem), linear-gradient(120deg, #02040b 0%, #020817 38%, #0b0623 72%, #03040a 100%)',
-      }}
+      className="hero-home relative isolate min-h-[100svh] overflow-hidden px-4 pb-12 pt-24 sm:px-6 sm:pb-16 lg:pt-28"
     >
-      <HeroScene />
-      <div className="ambient-haze" aria-hidden="true" />
-      <div className="hero-grid-scan" aria-hidden="true" />
-      <div className="hero-data-wave" aria-hidden="true" />
-      <div className="hero-purple-field" aria-hidden="true" />
+      <Suspense
+        fallback={
+          <div className="hero-background-3d hero-background-fallback" aria-hidden="true" />
+        }
+      >
+        <AnimatedBackground />
+      </Suspense>
       <div className="hero-page-mark" aria-hidden="true">
         01
       </div>
 
       <nav className="hero-social-rail" aria-label="Social links">
         <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-          gh
+          <SocialIcon name="github" />
         </a>
         <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-          in
+          <SocialIcon name="linkedin" />
         </a>
         <a href={`mailto:${profile.email}`} aria-label="Email">
-          @
+          <SocialIcon name="mail" />
         </a>
       </nav>
 
@@ -122,36 +144,9 @@ export default function Hero() {
           className="hero-visual relative mx-auto w-full max-w-[22rem] transform-gpu p-2 sm:max-w-[29rem] lg:max-w-[36rem]"
           data-cursor
         >
-          <div className="profile-orbit">
-            <div className="profile-ring profile-ring-one" aria-hidden="true" />
-            <div className="profile-ring profile-ring-two" aria-hidden="true" />
-            <div className="profile-ring profile-ring-three" aria-hidden="true" />
-
-            <div className="orbit-node orbit-node-one" aria-hidden="true" />
-            <div className="orbit-node orbit-node-two" aria-hidden="true" />
-            <div className="orbit-node orbit-node-three" aria-hidden="true" />
-
-            <div className="profile-dock profile-dock-top">Python</div>
-            <div className="profile-dock profile-dock-right">AI/ML</div>
-            <div className="profile-dock profile-dock-left">DSA</div>
-
-            <div className="profile-photo-shell">
-              <img
-                src={profileImage}
-                alt="Nitish Gupta"
-                className="profile-photo"
-                fetchPriority="high"
-                decoding="async"
-              />
-              <div className="profile-photo-shade" aria-hidden="true" />
-              <div className="profile-scan" aria-hidden="true" />
-            </div>
-
-            <div className="profile-console" aria-hidden="true">
-              <span>model.fit()</span>
-              <span>ship()</span>
-            </div>
-          </div>
+          <Suspense fallback={<ProfileOrbFallback />}>
+            <ProfileOrb imageSrc={profileImage} imageAlt="Nitish Gupta" />
+          </Suspense>
         </motion.div>
       </div>
 
